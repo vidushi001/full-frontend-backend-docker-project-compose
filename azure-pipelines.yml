@@ -1,0 +1,31 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  acrName: myacr
+  imageName: demo-app
+
+steps:
+
+- task: Docker@2
+  displayName: Build Backend
+
+  inputs:
+    command: buildAndPush
+    repository: $(imageName)-backend
+    dockerfile: backend/Dockerfile
+    containerRegistry: acr-service-connection
+    tags: latest
+
+- task: Docker@2
+  displayName: Build Frontend
+
+  inputs:
+    command: buildAndPush
+    repository: $(imageName)-frontend
+    dockerfile: frontend/Dockerfile
+    containerRegistry: acr-service-connection
+    tags: latest
