@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "3780:3780"
+    environment:
+      MONGO_URL: mongodb://host.docker.internal:27017/docker

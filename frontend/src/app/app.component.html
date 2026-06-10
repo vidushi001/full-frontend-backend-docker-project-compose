@@ -1,0 +1,17 @@
+<h4>User Page</h4>
+<input type="text" #userName>
+<button (click)="addUser(userName.value)">Add User</button>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let user of Userdata">
+      <td>{{ user.name }}</td>
+    </tr>
+  </tbody>
+</table>
